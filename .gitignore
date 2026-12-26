@@ -1,0 +1,12 @@
+.venv/
+venv/
+downloads/
+*.part
+cookies.txt
+*.cookies
+.tools/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
