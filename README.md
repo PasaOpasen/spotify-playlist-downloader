@@ -26,11 +26,14 @@ pip install -r requirements.txt
 python main.py https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M
 python main.py 37i9dQZF1DXcBWIGoYBM5M --numerate-songs
 python main.py URL1 URL2 -o music --delay 10
+python main.py URL --extra-sources ~/Music/old --extra-sources ~/Music/archive
 ```
 
 Подходят ссылки `open.spotify.com/playlist/...`, в том числе с `/intl-ru/`, URI `spotify:playlist:...` и голый ID плейлиста. Токен Spotify не нужен: плейлист должен быть публичным.
 
 Файлы пишутся в `downloads/<название плейлиста>/`. Уже скачанные треки пропускаются.
+
+`--extra-sources` рекурсивно ищет непустые аудиофайлы в указанных папках. Если песня уже есть локально, скрипт копирует её в папку плейлиста и не скачивает. Если такой файл уже лежит в папке назначения, копирование не выполняется.
 
 Для роликов с возрастным ограничением передайте cookies браузера, где вы уже вошли в YouTube:
 
@@ -47,5 +50,6 @@ python main.py URL --cookies-from-browser firefox
 | `--delay` | `8` | Пауза между запросами, секунды |
 | `--numerate-songs` | — | Добавлять номер трека в имя файла |
 | `--no-skip-existing` | — | Качать заново, даже если файл уже есть |
+| `--extra-sources` | — | Папка с уже имеющимися песнями; флаг можно указать несколько раз |
 | `--cookies` | — | Файл cookies YouTube в формате Netscape |
 | `--cookies-from-browser` | — | Взять cookies из браузера, например `firefox` |
